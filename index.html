@@ -94,7 +94,7 @@ h1 .line:nth-child(2) .word{animation-delay:.14s;background:linear-gradient(92de
 .ring{position:absolute;inset:-26px;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;background:conic-gradient(from 0deg,var(--pink),var(--ember),var(--gold),transparent,var(--pink));filter:blur(26px);opacity:.55;animation:spin 12s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .portrait{position:relative;border-radius:46% 54% 52% 48%/38% 40% 60% 62%;overflow:hidden;border:1px solid rgba(255,201,77,.35);box-shadow:0 40px 90px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite;transform-style:preserve-3d;transition:transform .35s ease-out}
-.portrait img{width:100%;height:auto;aspect-ratio:900/943;object-fit:cover;display:block;transform:scale(1.04)}
+.portrait img,.portrait video{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;transform:scale(1.04)}
 @keyframes float{50%{translate:0 -14px}}
 .chip{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:9px 14px;border-radius:14px;background:rgba(30,11,28,.86);border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 16px 36px rgba(0,0,0,.4)}
 .chip.c1{top:7%;left:-9%;animation:bob 4.6s ease-in-out infinite}
@@ -230,7 +230,11 @@ footer a:hover{color:var(--gold)}
     <div class="portrait-zone" id="portraitZone">
       <div class="ring" aria-hidden="true"></div>
       <figure class="portrait" id="portrait">
-        <img src="rico-ember.webp" alt="Rico Ember, a red-haired anime-style AI assistant persona in a red jacket and gold shirt, waving" width="900" height="943" fetchpriority="high">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="rico-ember.webp" width="720" height="720" aria-label="Rico Ember, a red-haired anime-style AI assistant persona in a red jacket and gold shirt, waving">
+          <source src="rico-ember-idle.webm" type="video/webm">
+          <source src="rico-ember-idle.mp4" type="video/mp4">
+          <img src="rico-ember.webp" alt="Rico Ember, a red-haired anime-style AI assistant persona in a red jacket and gold shirt, waving" width="900" height="943">
+        </video>
       </figure>
       <div class="chip c1">status: <b>on shift</b></div>
       <div class="chip c2">mode: <b>unfiltered</b></div>
@@ -422,6 +426,9 @@ addEventListener('scroll',revealCheck,{passive:true});
 addEventListener('resize',revealCheck);
 setTimeout(revealCheck,120); setTimeout(revealCheck,900);
 
+/* hero video respects reduced motion */
+const heroVideo=document.getElementById('heroVideo');
+if(heroVideo&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroVideo.removeAttribute('autoplay');heroVideo.pause();}
 /* portrait tilt */
 const zone=document.getElementById('portraitZone'), portrait=document.getElementById('portrait');
 zone.addEventListener('pointermove',e=>{
