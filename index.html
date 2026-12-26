@@ -94,7 +94,7 @@ h1 .line:nth-child(2) .word{animation-delay:.14s;background:linear-gradient(92de
 .ring{position:absolute;inset:-26px;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;background:conic-gradient(from 0deg,var(--pink),var(--ember),var(--gold),transparent,var(--pink));filter:blur(26px);opacity:.55;animation:spin 12s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .portrait{position:relative;border-radius:46% 54% 52% 48%/38% 40% 60% 62%;overflow:hidden;border:1px solid rgba(255,201,77,.35);box-shadow:0 40px 90px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite;transform-style:preserve-3d;transition:transform .35s ease-out}
-.portrait img{width:100%;display:block;transform:scale(1.04)}
+.portrait img{width:100%;height:auto;aspect-ratio:900/943;object-fit:cover;display:block;transform:scale(1.04)}
 @keyframes float{50%{translate:0 -14px}}
 .chip{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:9px 14px;border-radius:14px;background:rgba(30,11,28,.86);border:1px solid var(--line);backdrop-filter:blur(8px);box-shadow:0 16px 36px rgba(0,0,0,.4)}
 .chip.c1{top:7%;left:-9%;animation:bob 4.6s ease-in-out infinite}
